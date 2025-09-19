@@ -4,6 +4,7 @@ from network import NetworkPeer
 from gui import TicTacToeGUI
 
 def main():
+    # Start the game, network, and GUI
     parser = argparse.ArgumentParser()
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=5000)
@@ -15,6 +16,7 @@ def main():
     gui = TicTacToeGUI(game, network)
 
     def on_message(message):
+        # Register callback to handle incoming network messages
         gui.handle_network_message(message)
     network.on_message = on_message
 

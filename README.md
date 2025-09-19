@@ -8,7 +8,7 @@ To use the software, run the batch file `run_peers.bat` which automatically star
 
 ## Software Demo Video
 
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://www.youtube.com/watch?v=aGChbZwgKf4)
 
 ## Network Communication
 
@@ -24,7 +24,7 @@ Move:
 ```json
 {
   "type": "move",
-  "position": [row, col],
+  "position": ["row", "col"],
   "player": "X"
 }
 ```

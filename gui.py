@@ -5,6 +5,7 @@ from game import GameLogic
 
 class TicTacToeGUI:
     def __init__(self, game_logic, network_peer, player_symbol='X'):
+        # Set up the game window and buttons
         self.game : GameLogic = game_logic
         self.network = network_peer
         self.gui_player = player_symbol
@@ -29,6 +30,7 @@ class TicTacToeGUI:
         self.update_gui_board()
             
     def _status_text(self):
+        # Show whose turn it is or if board is empty
         if all(cell is None for row in self.game.board for cell in row):
             return "Board empty: either player can start"
         if self.current_turn == self.gui_player:
@@ -37,9 +39,11 @@ class TicTacToeGUI:
             return "Waiting for opponent…"
 
     def start(self):
+        # Start the game window
         self.root.mainloop()
 
     def on_button_click(self, row, col):
+        # Handle when a player clicks a button
         if not all(cell is None for row_ in self.game.board for cell in row_):
             if self.current_turn != self.gui_player:
                 self.status_var.set(self._status_text())
@@ -54,6 +58,7 @@ class TicTacToeGUI:
             self.update_status()
 
     def update_gui_board(self):
+        # Update the buttons to match the board
         for r in range(3):
             for c in range(3):
                 val = self.game.board[r][c]
@@ -61,6 +66,7 @@ class TicTacToeGUI:
                 self.buttons[r][c]['state'] = 'normal' if self.game.board[r][c] is None else 'disabled'
 
     def update_status(self):
+        # Show if someone won, draw, or next turn
         winner = self.game.check_win()
         if winner:
             self.status_var.set(f"Player {winner} wins!")
@@ -79,6 +85,7 @@ class TicTacToeGUI:
             self.status_var.set(self._status_text())
 
     def on_restart(self):
+        # Restart the game and board
         self.game.restart_board()
         self.current_turn = 'X'
         self.update_gui_board()
@@ -87,15 +94,18 @@ class TicTacToeGUI:
         self.network.send_message({'type': 'restart'})
 
     def disable_all_buttons(self):
+        # Make all buttons unclickable
         for row in self.buttons:
             for btn in row:
                 btn['state'] = 'disabled'
 
     def on_close(self):
+        # Close the game window and stop network
         self.network.stop()
         self.root.destroy()
 
     def handle_network_message(self, message):
+        # Handle messages from the other player
         if message.get('type') == 'move':
             row, col = message['position']
             player = message.get('player', 'O')

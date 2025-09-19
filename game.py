@@ -1,17 +1,21 @@
 class GameLogic:
     def __init__(self):
+        # Set up the game board
         self.init_board()
 
     def init_board(self):
+        # Make a new empty board
         self.board = [[None for _ in range(3)] for _ in range(3)]
 
     def place_move(self, row, col, player):
+        # Put a move on the board if possible
         if 0 <= row < 3 and 0 <= col < 3 and self.board[row][col] is None:
             self.board[row][col] = player
             return True
         return False
 
     def check_win(self):
+        # Check if someone has won
         b = self.board
         for i in range(3):
             if b[i][0] == b[i][1] == b[i][2] and b[i][0] is not None:
@@ -25,6 +29,7 @@ class GameLogic:
         return None
 
     def check_draw(self):
+        # Check if the game is a draw
         if self.check_win() is not None:
             return False
         for row in self.board:
@@ -33,4 +38,5 @@ class GameLogic:
         return True
 
     def restart_board(self):
+        # Reset the board to empty
         self.init_board()
